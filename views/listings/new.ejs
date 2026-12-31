@@ -1,0 +1,52 @@
+
+<% layout('layouts/boilerplate') %>
+<div class="row mt-3">
+    <div class="col-8 offset-2">
+    <h3>Create New Listing</h3>
+        <form method="POST" action="/listings" class="needs-validation" novalidate enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input name="title" placeholder="Enter Title" required class="form-control">
+            <div class="invalid-feedback">
+                Please enter a title.
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea name="description" required class="form-control"></textarea>
+            <div class="invalid-feedback">
+                Please enter a description.
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="image" class="form-label">Upload Image</label>
+            <input name="listing[image]" type="file" required class="form-control">
+
+        </div>
+        <div class="row">
+            <div class="mb-3 col-4">
+            <label for="price" class="form-label">Price</label>
+            <input name="price" placeholder="Enter Price" type="number" required class="form-control">
+            <div class="invalid-feedback">
+                Please enter a valid price.
+            </div>
+        </div>
+        <div class="mb-3 col-8">
+            <label for="country" class="form-label">Country</label>
+            <input name="country" placeholder="Enter Country" required class="form-control"><br><br>
+            <div class="invalid-feedback">
+                Please enter a country.
+            </div>
+        </div>
+        </div>
+        <div class="mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input name="location" placeholder="Enter Location" required class="form-control">
+            <div class="invalid-feedback">
+                Please enter a location.
+            </div>
+        </div>
+        <button class="btn btn-dark add-btn mt-3" type="submit">Create Listing</button>
+    </form>
+    </div>
+</div>

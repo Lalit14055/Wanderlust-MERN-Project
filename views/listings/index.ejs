@@ -1,0 +1,143 @@
+<!-- <% layout('layouts/boilerplate') %> <%=success%> -->
+<style>
+   #filters{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+   }
+   .filter-list{
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: 1rem;
+    overflow-x: auto;
+   }
+   .filter{
+    flex-shrink: 0;
+    text-align: center;
+    opacity: 0.7;
+   }
+   .filter:hover{
+    opacity: 1;
+    cursor: pointer;
+   }
+   .filter p{
+    font-size: 0.8rem;
+    margin: 0;
+   }
+   .tax-toggle{
+    flex-shrink: 0;
+    font-size: 0.9rem;
+   }
+   .tax-info{
+    display: none;
+   }
+   @media (max-width: 767px){
+    #filters{ flex-wrap: wrap; }
+    .filter-list{ flex-basis: 100%; }
+   }
+</style>
+<div id="filters">
+    <div class="filter-list">
+    <div class="filter">
+        <div><i class="fa-solid fa-fire"></i></div>
+       <p>Trending</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-bed"></i></div>
+       <p>Rooms</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-mountain-city"></i></div>
+       <p>Iconic Cities</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-mountain"></i></div>
+       <p>Mountains</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-brands fa-fort-awesome"></i></div>
+       <p>Castles</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-umbrella-beach"></i></div>
+       <p>Beach</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-water-ladder"></i></div>
+       <p>Amazing Pools</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-tree"></i></div>
+       <p>Nature Love</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-campground"></i></div>
+       <p>Camping</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-snowflake"></i></div>
+       <p>Snowfall</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-cow"></i></div>
+       <p>Farms</p>
+    </div>
+    <div class="filter">
+        <div><i class="fa-solid fa-sun"></i></div>
+       <p>Sunset</p>
+    </div>
+    </div>
+
+    <div class="tax-toggle border rounded-3 px-3 py-2">
+        <div class="form-field ">
+         <div class="switch">
+            <input type="checkbox" id="switchMdLabel" role="switch">
+         </div>
+            <label for="switchMdLabel">Display total after Taxes</label>
+        </div>
+    </div>
+
+</div>
+
+<% if (allListings.length === 0) { %>
+    <p class="mt-4">No listings found. Try another name or city.</p>
+<% } %>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mt-0">
+
+    <% for (let listing of allListings) { %>
+
+        <div class="col">
+            <a href="/listings/<%= listing._id %>" class="text-decoration-none">
+
+                <div class="card h-100 listing-card">
+
+                    <img
+                        src="<%= listing.image?.url || listing.image %>"
+                        class="card-img-top"
+                        alt="listing_image"
+                        style="height: 15rem; object-fit: cover;"
+                    />
+
+                    <div class="card-body">
+                        <p class="card-text">
+                            <b><%= listing.title %></b><br>
+                            <% if (listing.price != null) { %>
+                                &#8377;<span class="price" data-price="<%= listing.price %>"><%= listing.price.toLocaleString("en-IN") %></span> / night
+                                <i class="tax-info">&nbsp; incl. 18% GST</i>
+                            <% } else { %>
+                                Price not available
+                            <% } %>
+                        </p>
+                    </div>
+
+                </div>
+
+            </a>
+        </div>
+
+    <% } %>
+
+</div>
